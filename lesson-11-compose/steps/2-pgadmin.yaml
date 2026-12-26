@@ -1,0 +1,21 @@
+# Шаг 2. Добавили второй сервис: pgAdmin.
+name: kivi-stand
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: kivi-secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    environment:
+      PGADMIN_DEFAULT_EMAIL: student@example.com
+      PGADMIN_DEFAULT_PASSWORD: kivi-admin
+    ports:
+      - "127.0.0.1:5050:80"
+
+volumes:
+  pgdata:

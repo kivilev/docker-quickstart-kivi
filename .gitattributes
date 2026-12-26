@@ -1,0 +1,4 @@
+# Скрипты и данные читаются внутри Linux-контейнеров: всегда LF, даже при клонировании на Windows.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.jar binary

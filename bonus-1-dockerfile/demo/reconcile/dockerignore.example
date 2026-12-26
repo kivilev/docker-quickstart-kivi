@@ -1,0 +1,9 @@
+# что не должно попасть в сборку
+.env
+.git
+data/
+__pycache__/
+*.xlsx
+*.example
+Dockerfile*
+.dockerignore

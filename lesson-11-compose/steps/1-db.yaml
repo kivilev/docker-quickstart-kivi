@@ -1,0 +1,13 @@
+# Шаг 1. Один сервис: база данных.
+name: kivi-stand
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: kivi-secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

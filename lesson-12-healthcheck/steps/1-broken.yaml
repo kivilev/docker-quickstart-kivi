@@ -1,0 +1,28 @@
+# Шаг 1. Стенд с ошибкой: сервис переводов не ждёт базу.
+name: kivi-transfers
+
+services:
+  db:
+    image: postgres:16
+    # Имитация большой базы: начинает принимать подключения через 15 секунд.
+    entrypoint: ["sh", "-c", "sleep 15 && exec docker-entrypoint.sh postgres"]
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: kivi
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  transfers:
+    image: ghcr.io/kivilev/kivi-transfers:1.0
+    environment:
+      DB_HOST: db
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: kivi
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

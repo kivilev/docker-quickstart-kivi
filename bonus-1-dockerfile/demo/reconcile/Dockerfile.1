@@ -1,0 +1,4 @@
+FROM python:3.13-slim
+WORKDIR /app
+COPY reconcile.py .
+CMD ["python", "reconcile.py", "/data/payments.csv", "/data/partner_statement.csv"]

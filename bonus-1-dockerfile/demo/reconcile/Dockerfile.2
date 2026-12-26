@@ -1,0 +1,6 @@
+# Рабочий, но неудачный: медленно пересобирается и тащит в образ всё подряд
+FROM python:3.13-slim
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+CMD ["python", "reconcile.py", "/data/payments.csv", "/data/partner_statement.csv"]

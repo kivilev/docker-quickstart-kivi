@@ -1,0 +1,5 @@
+# в образ попадает только нужное
+*
+!Dockerfile
+!requirements.txt
+!reconcile.py

@@ -1,0 +1,33 @@
+# Шаг 2. База сообщает о готовности, сервис её ждёт.
+name: kivi-transfers
+
+services:
+  db:
+    image: postgres:16
+    # Имитация большой базы: начинает принимать подключения через 15 секунд.
+    entrypoint: ["sh", "-c", "sleep 15 && exec docker-entrypoint.sh postgres"]
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: kivi
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      retries: 30
+
+  transfers:
+    image: ghcr.io/kivilev/kivi-transfers:1.0
+    environment:
+      DB_HOST: db
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: kivi
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

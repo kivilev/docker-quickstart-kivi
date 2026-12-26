@@ -1,0 +1,19 @@
+# Видео 2, шаг 3. PostgreSQL 18: новый том и новый путь, без /data.
+name: kivi-upgrade
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: kivi
+    volumes:
+      - pgdata18:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  pgdata:       # старый том с данными 16-й версии, пока не удаляем
+  pgdata18:

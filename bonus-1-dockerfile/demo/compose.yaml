@@ -1,0 +1,8 @@
+name: kivi-demo
+
+services:
+  reconcile:
+    build: ./reconcile            # папка, где лежит Dockerfile
+    image: kivi/reconcile:0.3     # как назвать собранный образ
+    volumes:
+      - ./reconcile/data:/data:ro # только чтение: сверка файлы не меняет

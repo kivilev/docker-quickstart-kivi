@@ -1,0 +1,8 @@
+# пароли студентов
+.env
+
+# результаты заданий
+recipes/1-python-reconcile/report.txt
+recipes/2-bash-export/out/
+recipes/5-java-maven/target/
+__pycache__/
